@@ -1,0 +1,95 @@
+{
+  "app": {
+    "name": "FlowDesk",
+    "kicker": "Taula de suport",
+    "lead": "Un escriptori per seguir tiquets, clients i terminis sense perdre el fil."
+  },
+  "language": {
+    "label": "Idioma",
+    "changed": "Idioma canviat a {language}",
+    "es": "Español",
+    "en": "English",
+    "ca": "Català"
+  },
+  "nav": {
+    "work": "Feina",
+    "organization": "Organització",
+    "service": "Servei",
+    "analysis": "Anàlisi",
+    "access": "Accés",
+    "home": "Inici",
+    "tickets": "Tiquets",
+    "customers": "Clients",
+    "projects": "Projectes",
+    "users": "Usuaris",
+    "categories": "Categories",
+    "sla": "Polítiques SLA",
+    "workflows": "Fluxos",
+    "reports": "Informes",
+    "audit": "Auditoria",
+    "apiKeys": "Claus API",
+    "openMenu": "Obre el menú",
+    "closeMenu": "Tanca el menú",
+    "primary": "Navegació principal"
+  },
+  "auth": {
+    "loginTitle": "Entra a la taula",
+    "loginLead": "Fes servir l'organització, el correu i la contrasenya del teu compte.",
+    "organization": "Organització",
+    "organizationHint": "L'identificador curt, per exemple el de l'entorn de prova.",
+    "email": "Correu",
+    "password": "Contrasenya",
+    "submit": "Entra",
+    "submitting": "Entrant…",
+    "logout": "Tanca la sessió",
+    "logoutTitle": "Tancar la sessió",
+    "logoutBody": "Hauràs de tornar a identificar-te per veure la taula.",
+    "expired": "La sessió ja no és vàlida. Torna a entrar.",
+    "rejected": "No s'ha pogut entrar.",
+    "profile": "Perfil"
+  },
+  "home": {
+    "title": "Inici",
+    "description": "Des d'aquí es veurà l'estat de la taula quan els informes i els tiquets estiguin connectats.",
+    "greeting": "Hola, {name}.",
+    "waiting": "El resum numèric arriba amb la fase de tiquets. Aquesta pantalla no inventa xifres."
+  },
+  "pending": {
+    "title": "Secció en preparació",
+    "description": "La navegació ja té el seu lloc. La connexió amb l'API d'aquest mòdul arriba en una fase posterior."
+  },
+  "common": {
+    "retry": "Torna-ho a provar",
+    "loading": "Carregant",
+    "empty": "No hi ha res per mostrar",
+    "cancel": "Cancel·la",
+    "confirm": "Confirma",
+    "save": "Desa",
+    "saving": "Desant…",
+    "close": "Tanca",
+    "search": "Cerca",
+    "searchLabel": "Cerca a la taula",
+    "required": "Omple aquest camp.",
+    "email": "Escriu un correu vàlid.",
+    "tooShort": "Fes servir almenys {min} caràcters.",
+    "tooLong": "Fes servir com a màxim {max} caràcters.",
+    "menu": "Compte",
+    "skip": "Salta al contingut",
+    "previous": "Pàgina anterior",
+    "next": "Pàgina següent",
+    "pagination": "Paginació"
+  },
+  "errors": {
+    "network": "No hi ha connexió amb el servidor. Pots tornar-ho a provar.",
+    "server": "El servidor no ha pogut completar l'operació.",
+    "forbidden": "No tens permís per a aquesta operació.",
+    "session": "La sessió ha caducat.",
+    "generic": "No s'ha pogut completar l'operació.",
+    "validation": "Revisa les dades del formulari."
+  },
+  "notFound": {
+    "title": "Aquesta pàgina no és a l'arxiu",
+    "description": "L'adreça no correspon a cap secció de FlowDesk.",
+    "back": "Torna a l'inici"
+  }
+}

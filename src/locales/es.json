@@ -1,0 +1,95 @@
+{
+  "app": {
+    "name": "FlowDesk",
+    "kicker": "Mesa de soporte",
+    "lead": "Un escritorio para seguir tickets, clientes y plazos sin perder el hilo."
+  },
+  "language": {
+    "label": "Idioma",
+    "changed": "Idioma cambiado a {language}",
+    "es": "Español",
+    "en": "English",
+    "ca": "Català"
+  },
+  "nav": {
+    "work": "Trabajo",
+    "organization": "Organización",
+    "service": "Servicio",
+    "analysis": "Análisis",
+    "access": "Acceso",
+    "home": "Inicio",
+    "tickets": "Tickets",
+    "customers": "Clientes",
+    "projects": "Proyectos",
+    "users": "Usuarios",
+    "categories": "Categorías",
+    "sla": "Políticas SLA",
+    "workflows": "Workflows",
+    "reports": "Informes",
+    "audit": "Auditoría",
+    "apiKeys": "API Keys",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "primary": "Navegación principal"
+  },
+  "auth": {
+    "loginTitle": "Entrar en la mesa",
+    "loginLead": "Usa la organización, el correo y la contraseña de tu cuenta.",
+    "organization": "Organización",
+    "organizationHint": "El identificador corto, por ejemplo el del entorno de prueba.",
+    "email": "Correo",
+    "password": "Contraseña",
+    "submit": "Entrar",
+    "submitting": "Entrando…",
+    "logout": "Cerrar sesión",
+    "logoutTitle": "Cerrar la sesión",
+    "logoutBody": "Tendrás que volver a identificarte para ver la mesa.",
+    "expired": "La sesión ya no es válida. Entra de nuevo.",
+    "rejected": "No se pudo entrar.",
+    "profile": "Perfil"
+  },
+  "home": {
+    "title": "Inicio",
+    "description": "Desde aquí se ve el estado de la mesa cuando los informes y los tickets estén conectados.",
+    "greeting": "Hola, {name}.",
+    "waiting": "El resumen numérico llega con la fase de tickets. Esta pantalla no inventa cifras."
+  },
+  "pending": {
+    "title": "Sección en preparación",
+    "description": "La navegación ya tiene su sitio. La conexión con la API de este módulo llega en una fase posterior."
+  },
+  "common": {
+    "retry": "Reintentar",
+    "loading": "Cargando",
+    "empty": "No hay nada que mostrar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "close": "Cerrar",
+    "search": "Buscar",
+    "searchLabel": "Buscar en la mesa",
+    "required": "Rellena este campo.",
+    "email": "Escribe un correo válido.",
+    "tooShort": "Usa al menos {min} caracteres.",
+    "tooLong": "Usa como máximo {max} caracteres.",
+    "menu": "Cuenta",
+    "skip": "Saltar al contenido",
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "pagination": "Paginación"
+  },
+  "errors": {
+    "network": "No hay conexión con el servidor. Puedes intentarlo de nuevo.",
+    "server": "El servidor no pudo completar la operación.",
+    "forbidden": "No tienes permiso para esta operación.",
+    "session": "La sesión ha caducado.",
+    "generic": "No se pudo completar la operación.",
+    "validation": "Revisa los datos del formulario."
+  },
+  "notFound": {
+    "title": "Esta página no está en el archivo",
+    "description": "La dirección no corresponde a ninguna sección de FlowDesk.",
+    "back": "Volver al inicio"
+  }
+}

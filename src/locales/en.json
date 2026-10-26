@@ -1,0 +1,95 @@
+{
+  "app": {
+    "name": "FlowDesk",
+    "kicker": "Support desk",
+    "lead": "A desk for tickets, customers and deadlines, without losing the thread."
+  },
+  "language": {
+    "label": "Language",
+    "changed": "Language changed to {language}",
+    "es": "Español",
+    "en": "English",
+    "ca": "Català"
+  },
+  "nav": {
+    "work": "Work",
+    "organization": "Organization",
+    "service": "Service",
+    "analysis": "Analysis",
+    "access": "Access",
+    "home": "Home",
+    "tickets": "Tickets",
+    "customers": "Customers",
+    "projects": "Projects",
+    "users": "Users",
+    "categories": "Categories",
+    "sla": "SLA policies",
+    "workflows": "Workflows",
+    "reports": "Reports",
+    "audit": "Audit log",
+    "apiKeys": "API keys",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primary": "Main navigation"
+  },
+  "auth": {
+    "loginTitle": "Sign in to the desk",
+    "loginLead": "Use your organization, email and password.",
+    "organization": "Organization",
+    "organizationHint": "The short identifier, for example the one from the test environment.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "logout": "Sign out",
+    "logoutTitle": "Sign out",
+    "logoutBody": "You will need to sign in again to see the desk.",
+    "expired": "This session is no longer valid. Sign in again.",
+    "rejected": "Could not sign in.",
+    "profile": "Profile"
+  },
+  "home": {
+    "title": "Home",
+    "description": "The desk status will show here once reports and tickets are connected.",
+    "greeting": "Hello, {name}.",
+    "waiting": "The figures arrive with the tickets phase. This screen does not invent numbers."
+  },
+  "pending": {
+    "title": "Section in preparation",
+    "description": "The navigation already has a place for this module. Its API connection arrives in a later phase."
+  },
+  "common": {
+    "retry": "Try again",
+    "loading": "Loading",
+    "empty": "Nothing to show",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "saving": "Saving…",
+    "close": "Close",
+    "search": "Search",
+    "searchLabel": "Search the desk",
+    "required": "Fill in this field.",
+    "email": "Enter a valid email.",
+    "tooShort": "Use at least {min} characters.",
+    "tooLong": "Use at most {max} characters.",
+    "menu": "Account",
+    "skip": "Skip to content",
+    "previous": "Previous page",
+    "next": "Next page",
+    "pagination": "Pagination"
+  },
+  "errors": {
+    "network": "The server cannot be reached. You can try again.",
+    "server": "The server could not complete the operation.",
+    "forbidden": "You do not have permission for this operation.",
+    "session": "The session has expired.",
+    "generic": "The operation could not be completed.",
+    "validation": "Check the form."
+  },
+  "notFound": {
+    "title": "This page is not in the archive",
+    "description": "The address does not match any FlowDesk section.",
+    "back": "Back to home"
+  }
+}
