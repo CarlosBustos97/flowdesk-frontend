@@ -48,6 +48,11 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     throw new ApiError(0)
   }
 
+  const contentType = response.headers.get('content-type') ?? ''
+  if (contentType.includes('text/html')) {
+    throw new ApiError(response.status, 'Unexpected HTML response')
+  }
+
   const payload = await readJson(response)
   const parsed = parseBody(payload)
 

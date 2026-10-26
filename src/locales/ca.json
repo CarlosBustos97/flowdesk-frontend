@@ -159,6 +159,7 @@
     "forbidden": "No tens permís per a aquesta operació.",
     "session": "La sessió ha caducat.",
     "generic": "No s'ha pogut completar l'operació.",
+    "proxy": "La petició ha rebut la pàgina de l'aplicació en lloc de l'API.",
     "validation": "Revisa les dades del formulari."
   },
   "access": {
@@ -179,6 +180,7 @@
   "directory": {
     "customersLead": "L'alta demana el nom i l'organització de la sessió. El telèfon, si l'escrius, té entre 6 i 15 caràcters.",
     "projectsLead": "Un projecte pertany a un client. L'estat només canvia amb la transició que l'API accepta.",
+    "projectCreateNeedsCustomers": "Crear un projecte demana el llistat de clients. Aquest compte no té aquest permís, així que el llistat de projectes segueix visible.",
     "usersLead": "La llista no inclou el rol. Per crear-lo cal indicar l'identificador del rol, perquè no hi ha un catàleg de rols.",
     "categoriesLead": "L'API només retorna actives o inactives, mai les dues alhora.",
     "slaLead": "Una política necessita un calendari i una prioritat. El filtre actiu o inactiu és el de l'API.",

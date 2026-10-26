@@ -68,6 +68,17 @@ describe('sesión HTTP', () => {
     expect(readStoredSession()?.token).toBe('abc')
   })
 
+  it('un HTML con 200 no se toma como datos', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(jsonResponse(200, { ignored: true }, 'text/html')),
+    )
+
+    await expect(apiRequest('/ticket-categories')).rejects.toMatchObject({
+      serverMessage: 'Unexpected HTML response',
+    })
+  })
+
   it('el login fallido no dispara el cierre de sesión', async () => {
     const handler = vi.fn()
     setUnauthorizedHandler(handler)
@@ -86,10 +97,11 @@ describe('sesión HTTP', () => {
   })
 })
 
-function jsonResponse(status: number, body: unknown) {
+function jsonResponse(status: number, body: unknown, contentType = 'application/json') {
   return {
     ok: status >= 200 && status < 300,
     status,
+    headers: { get: (name: string) => (name.toLowerCase() === 'content-type' ? contentType : null) },
     text: async () => JSON.stringify(body),
   }
 }

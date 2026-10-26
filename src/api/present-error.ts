@@ -9,6 +9,9 @@ export function presentError(error: unknown, t: Translate, intent: 'login' | 'ac
   }
 
   if (error.status === 0) return { summary: t('errors.network'), server: undefined }
+  if (error.serverMessage === 'Unexpected HTML response') {
+    return { summary: t('errors.proxy'), server: undefined }
+  }
   if (error.status >= 500 || error.serverMessage === 'Internal server error') {
     return { summary: t('errors.server'), server: undefined }
   }

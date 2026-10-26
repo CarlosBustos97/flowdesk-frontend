@@ -30,6 +30,7 @@ La interfaz cambia después de una respuesta correcta. Un `400`, `404`, `409` o 
 - [x] **Fase 4.** Clientes, proyectos, usuarios, categorías, políticas y calendarios SLA. Compila y las transiciones de proyecto están probadas. El recorrido con la API real queda pendiente.
 - [x] **Fase 5.** Notificaciones, workflows, auditoría, informes, API keys y perfil. Compila. El secreto de una API key no se guarda. El recorrido con la API real queda pendiente.
 - [x] **Fase 6.** Responsive, accesibilidad, README y cierre honesto de lo probado. El login no desborda a 375, 768 y 1440. Recargar una ruta de la app ya no cae en el proxy. La API sigue sin responder, así que el resto de pantallas no se recorrió.
+- [x] **Fase 7.** Recorrido funcional contra la API en marcha. Login, tickets, administración, avisos, workflows, auditoría, informe, API keys, perfil y el rol AGENT. Los fallos encontrados se corrigieron en este repositorio. El backend no cambió.
 
 ## Fuera de alcance
 

@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       proxy: {
-        '^/(auth|users|customers|projects|tickets|comments|attachments|notifications|sla-calendars|sla-policies|workflows|audit-logs|reports|api-keys|health)':
+        '^/(auth|users|customers|projects|tickets|comments|attachments|notifications|sla-calendars|sla-policies|ticket-categories|workflows|audit-logs|reports|api-keys|health)':
           {
             target: proxyTarget,
             changeOrigin: true,

@@ -159,6 +159,7 @@
     "forbidden": "No tienes permiso para esta operación.",
     "session": "La sesión ha caducado.",
     "generic": "No se pudo completar la operación.",
+    "proxy": "La petición recibió la página de la aplicación en lugar de la API.",
     "validation": "Revisa los datos del formulario."
   },
   "access": {
@@ -179,6 +180,7 @@
   "directory": {
     "customersLead": "El alta pide el nombre y la organización de tu sesión. El teléfono, si lo escribes, tiene entre 6 y 15 caracteres.",
     "projectsLead": "Un proyecto pertenece a un cliente. El estado solo cambia con la transición que la API acepta.",
+    "projectCreateNeedsCustomers": "Crear un proyecto pide el listado de clientes. Tu cuenta no tiene ese permiso, así que el listado de proyectos sigue visible.",
     "usersLead": "La lista no incluye el rol. Para crearlo hay que indicar el identificador del rol, porque no existe un catálogo de roles.",
     "categoriesLead": "La API solo devuelve activas o inactivas, nunca las dos a la vez.",
     "slaLead": "Una política necesita un calendario y una prioridad. El filtro activo o inactivo es el de la API.",

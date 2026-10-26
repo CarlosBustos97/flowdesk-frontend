@@ -159,6 +159,7 @@
     "forbidden": "You do not have permission for this operation.",
     "session": "The session has expired.",
     "generic": "The operation could not be completed.",
+    "proxy": "The request received the application page instead of the API.",
     "validation": "Check the form."
   },
   "access": {
@@ -179,6 +180,7 @@
   "directory": {
     "customersLead": "Creating a customer uses the name and the organization from your session. A phone number, if you enter one, is 6 to 15 characters.",
     "projectsLead": "A project belongs to a customer. Status changes only through a transition the API accepts.",
+    "projectCreateNeedsCustomers": "Creating a project needs the customer list. This account does not have that permission, so the project list stays visible.",
     "usersLead": "The list does not include the role. Creating a user requires the role identifier, because there is no role catalog.",
     "categoriesLead": "The API returns either active or inactive categories, never both in one call.",
     "slaLead": "A policy needs a calendar and a priority. The active or inactive filter is the API filter.",

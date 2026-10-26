@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppField from '@/components/ui/AppField.vue'
+import { ApiError } from '@/api/http'
 import { presentError } from '@/api/present-error'
 import { useSessionStore } from '@/stores/session'
 import { useAccessStore } from '@/stores/access'
@@ -43,7 +44,15 @@ async function loadLookups() {
   lookupsError.value = ''
   const tasks: Promise<unknown>[] = [
     customerOptions().then((rows) => { customers.value = rows }),
-    categoryOptions().then((rows) => { categories.value = rows }),
+    categoryOptions()
+      .then((rows) => { categories.value = rows })
+      .catch((error) => {
+        if (error instanceof ApiError && error.status === 403) {
+          categories.value = []
+          return
+        }
+        throw error
+      }),
   ]
   if (canListUsers.value) tasks.push(userOptions().then((rows) => { users.value = rows }))
   try {

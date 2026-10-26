@@ -107,20 +107,24 @@ export function listMembers(page = 1) {
   return apiRequest<{ users: Member[]; pagination: Pagination }>('/users', { query: { page, limit: 20 } })
 }
 
-export function getMember(id: string) {
-  return apiRequest<Member>(`/users/${id}`)
+export async function getMember(id: string) {
+  const data = await apiRequest<{ user: Member }>(`/users/${id}`)
+  return data.user
 }
 
-export function createMember(body: { name: string; email: string; password: string; organizationId: string; roleId: string }) {
-  return apiRequest<Member>('/users', { method: 'POST', body })
+export async function createMember(body: { name: string; email: string; password: string; organizationId: string; roleId: string }) {
+  const data = await apiRequest<{ user: Member }>('/users', { method: 'POST', body })
+  return data.user
 }
 
-export function updateMember(id: string, body: { name?: string; email?: string; status?: MemberStatus; roleId?: string }) {
-  return apiRequest<Member>(`/users/${id}`, { method: 'PATCH', body })
+export async function updateMember(id: string, body: { name?: string; email?: string; status?: MemberStatus; roleId?: string }) {
+  const data = await apiRequest<{ user: Member }>(`/users/${id}`, { method: 'PATCH', body })
+  return data.user
 }
 
-export function disableMember(id: string) {
-  return apiRequest<Member>(`/users/${id}`, { method: 'DELETE' })
+export async function disableMember(id: string) {
+  const data = await apiRequest<{ user: Member }>(`/users/${id}`, { method: 'DELETE' })
+  return data.user
 }
 
 export function listCategories(active: boolean) {

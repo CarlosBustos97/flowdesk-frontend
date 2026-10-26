@@ -9,6 +9,7 @@ import ErrorState from '@/components/ui/ErrorState.vue'
 import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import CommentThread from '@/features/tickets/CommentThread.vue'
 import AttachmentPanel from '@/features/tickets/AttachmentPanel.vue'
+import { ApiError } from '@/api/http'
 import { presentError } from '@/api/present-error'
 import { useFormat } from '@/composables/useFormat'
 import { useAccessStore } from '@/stores/access'
@@ -59,18 +60,51 @@ function fill(current: Ticket) {
   edit.assignedToId = current.assignedTo?.id ?? ''
 }
 
+function keepCurrent(rows: Option[], current?: { id: string; name: string } | null) {
+  if (!current?.id || rows.some((row) => row.id === current.id)) return rows
+  return [{ id: current.id, name: current.name }, ...rows]
+}
+
+async function optionalCatalog(loadRows: () => Promise<Option[]>, apply: (rows: Option[]) => void) {
+  try {
+    apply(await loadRows())
+  } catch (caught) {
+    apply([])
+    if (caught instanceof ApiError && caught.status === 403) return
+    actionError.value = presentError(caught, t).summary
+  }
+}
+
 async function load() {
   error.value = ''
+  actionError.value = ''
   try {
     ticket.value = await getTicket(id.value)
     fill(ticket.value)
-    customers.value = await customerOptions()
-    categories.value = await categoryOptions()
-    if (canListUsers.value) users.value = await userOptions()
-    if (edit.customerId) projects.value = await projectOptions(edit.customerId)
   } catch (caught) {
+    ticket.value = null
     error.value = presentError(caught, t).summary
+    return
   }
+  const current = ticket.value
+  await Promise.all([
+    optionalCatalog(customerOptions, (rows) => {
+      customers.value = keepCurrent(rows, current.customer)
+    }),
+    optionalCatalog(categoryOptions, (rows) => {
+      categories.value = keepCurrent(rows, current.category)
+    }),
+    canListUsers.value
+      ? optionalCatalog(userOptions, (rows) => {
+          users.value = keepCurrent(rows, current.assignedTo)
+        })
+      : Promise.resolve(),
+    edit.customerId
+      ? optionalCatalog(() => projectOptions(edit.customerId), (rows) => {
+          projects.value = keepCurrent(rows, current.project)
+        })
+      : Promise.resolve(),
+  ])
 }
 
 watch(id, () => {
@@ -129,7 +163,7 @@ async function save() {
 <template>
   <div class="page">
     <p v-if="!ticket && !error" class="muted">{{ t('common.loading') }}</p>
-    <ErrorState v-else-if="error" :title="error" @retry="load" />
+    <ErrorState v-else-if="error && !ticket" :title="error" @retry="load" />
     <template v-else-if="ticket">
       <PageHeader :title="ticket.subject" :description="ticket.customer?.name ?? ''">
         <RouterLink class="btn btn-quiet" :to="{ name: 'tickets' }">{{ t('tickets.back') }}</RouterLink>

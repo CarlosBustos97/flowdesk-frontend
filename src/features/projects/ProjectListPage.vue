@@ -8,6 +8,7 @@ import AppField from '@/components/ui/AppField.vue'
 import ErrorState from '@/components/ui/ErrorState.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import PaginationBar from '@/components/ui/PaginationBar.vue'
+import { ApiError } from '@/api/http'
 import { presentError } from '@/api/present-error'
 import { useSessionStore } from '@/stores/session'
 import { customerOptions, type Option } from '@/features/tickets/lookups'
@@ -25,19 +26,36 @@ const pagination = ref<Pagination | null>(null)
 const customers = ref<Option[]>([])
 const error = ref('')
 const formError = ref('')
+const customerCatalog = ref<'ready' | 'forbidden' | 'error'>('ready')
 const pending = ref(false)
 const form = ref({ name: '', customerId: '', priority: 'MEDIUM' as Project['priority'], description: '' })
 
 async function load() {
   error.value = ''
+  formError.value = ''
+  customerCatalog.value = 'ready'
+  const page = Number(route.query.page) || 1
+  const projectsTask = listProjects(page)
+  const customersTask = customerOptions()
   try {
-    const page = Number(route.query.page) || 1
-    const [result, options] = await Promise.all([listProjects(page), customerOptions()])
+    const result = await projectsTask
     rows.value = result.projects
     pagination.value = result.pagination
-    customers.value = options
   } catch (caught) {
+    rows.value = []
+    pagination.value = null
     error.value = presentError(caught, t).summary
+  }
+  try {
+    customers.value = await customersTask
+  } catch (caught) {
+    customers.value = []
+    if (caught instanceof ApiError && caught.status === 403) {
+      customerCatalog.value = 'forbidden'
+      return
+    }
+    customerCatalog.value = 'error'
+    formError.value = presentError(caught, t).summary
   }
 }
 
@@ -70,7 +88,8 @@ watch(() => route.query.page, () => void load(), { immediate: true })
 <template>
   <div class="page">
     <PageHeader :title="t('nav.projects')" :description="t('directory.projectsLead')" />
-    <form class="stack" @submit.prevent="submit">
+    <p v-if="customerCatalog === 'forbidden'" class="muted">{{ t('directory.projectCreateNeedsCustomers') }}</p>
+    <form v-else class="stack" @submit.prevent="submit">
       <div class="form-grid">
         <AppField :label="t('directory.name')" for-id="project-name">
           <input id="project-name" v-model="form.name" required maxlength="200" />
