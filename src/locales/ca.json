@@ -51,9 +51,8 @@
   },
   "home": {
     "title": "Inici",
-    "description": "Des d'aquí es veurà l'estat de la taula quan els informes i els tiquets estiguin connectats.",
+    "description": "El resum fa servir l'informe si el teu compte el pot veure. Si no, fa servir els totals dels tiquets.",
     "greeting": "Hola, {name}.",
-    "waiting": "El resum numèric arriba amb la fase de tiquets. Aquesta pantalla no inventa xifres.",
     "open": "Oberts",
     "progress": "En curs",
     "waitingCustomer": "Esperant el client",
@@ -70,10 +69,6 @@
     "medium": "Mitjana",
     "high": "Alta",
     "urgent": "Urgent"
-  },
-  "pending": {
-    "title": "Secció en preparació",
-    "description": "La navegació ja té el seu lloc. La connexió amb l'API d'aquest mòdul arriba en una fase posterior."
   },
   "tickets": {
     "description": "Els més recents apareixen primer. L'ordre el fixa l'API.",

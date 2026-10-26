@@ -29,7 +29,7 @@ La interfaz cambia después de una respuesta correcta. Un `400`, `404`, `409` o 
 - [x] **Fase 3.** Inicio, tickets, comentarios, adjuntos y SLA de lectura. Compila y la transición de estados está probada. El recorrido con la API real queda pendiente.
 - [x] **Fase 4.** Clientes, proyectos, usuarios, categorías, políticas y calendarios SLA. Compila y las transiciones de proyecto están probadas. El recorrido con la API real queda pendiente.
 - [x] **Fase 5.** Notificaciones, workflows, auditoría, informes, API keys y perfil. Compila. El secreto de una API key no se guarda. El recorrido con la API real queda pendiente.
-- [ ] **Fase 6.** Responsive, accesibilidad, README y cierre honesto de lo probado.
+- [x] **Fase 6.** Responsive, accesibilidad, README y cierre honesto de lo probado. El login no desborda a 375, 768 y 1440. Recargar una ruta de la app ya no cae en el proxy. La API sigue sin responder, así que el resto de pantallas no se recorrió.
 
 ## Fuera de alcance
 

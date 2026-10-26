@@ -20,6 +20,10 @@ export default defineConfig(({ mode }) => {
           {
             target: proxyTarget,
             changeOrigin: true,
+            bypass(request) {
+              const accept = request.headers.accept ?? ''
+              if (accept.includes('text/html')) return '/index.html'
+            },
           },
       },
     },

@@ -51,9 +51,8 @@
   },
   "home": {
     "title": "Inicio",
-    "description": "Desde aquí se ve el estado de la mesa cuando los informes y los tickets estén conectados.",
+    "description": "El resumen usa el informe si tu cuenta puede verlo. Si no, usa los totales de los tickets.",
     "greeting": "Hola, {name}.",
-    "waiting": "El resumen numérico llega con la fase de tickets. Esta pantalla no inventa cifras.",
     "open": "Abiertos",
     "progress": "En curso",
     "waitingCustomer": "Esperando al cliente",
@@ -70,10 +69,6 @@
     "medium": "Media",
     "high": "Alta",
     "urgent": "Urgente"
-  },
-  "pending": {
-    "title": "Sección en preparación",
-    "description": "La navegación ya tiene su sitio. La conexión con la API de este módulo llega en una fase posterior."
   },
   "tickets": {
     "description": "Los más recientes aparecen primero. El orden lo fija la API.",

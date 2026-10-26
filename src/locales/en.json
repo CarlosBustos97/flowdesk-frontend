@@ -51,9 +51,8 @@
   },
   "home": {
     "title": "Home",
-    "description": "The desk status will show here once reports and tickets are connected.",
+    "description": "The summary uses the report when your account can see it. Otherwise it uses ticket totals.",
     "greeting": "Hello, {name}.",
-    "waiting": "The figures arrive with the tickets phase. This screen does not invent numbers.",
     "open": "Open",
     "progress": "In progress",
     "waitingCustomer": "Waiting on the customer",
@@ -70,10 +69,6 @@
     "medium": "Medium",
     "high": "High",
     "urgent": "Urgent"
-  },
-  "pending": {
-    "title": "Section in preparation",
-    "description": "The navigation already has a place for this module. Its API connection arrives in a later phase."
   },
   "tickets": {
     "description": "The newest appear first. The API fixes the order.",
