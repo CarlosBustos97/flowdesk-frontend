@@ -9,6 +9,9 @@ import AppShell from '@/layouts/AppShell.vue'
 import LoginPage from '@/features/auth/LoginPage.vue'
 import HomePage from '@/features/home/HomePage.vue'
 import PendingPage from '@/features/pending/PendingPage.vue'
+import TicketListPage from '@/features/tickets/TicketListPage.vue'
+import TicketFormPage from '@/features/tickets/TicketFormPage.vue'
+import TicketDetailPage from '@/features/tickets/TicketDetailPage.vue'
 import NotFoundPage from '@/features/not-found/NotFoundPage.vue'
 import ForbiddenPage from '@/features/auth/ForbiddenPage.vue'
 
@@ -33,7 +36,9 @@ export const router = createRouter({
       meta: { requiresAuth: true },
       children: [
         { path: '', name: 'home', component: HomePage, meta: { titleKey: 'home.title' } },
-        { path: 'tickets', name: 'tickets', component: PendingPage, meta: { titleKey: 'nav.tickets', section: 'tickets' } },
+        { path: 'tickets', name: 'tickets', component: TicketListPage, meta: { titleKey: 'nav.tickets', section: 'tickets' } },
+        { path: 'tickets/new', name: 'ticket-create', component: TicketFormPage, meta: { titleKey: 'home.newTicket', section: 'tickets' } },
+        { path: 'tickets/:id', name: 'ticket-detail', component: TicketDetailPage, meta: { titleKey: 'nav.tickets', section: 'tickets' } },
         { path: 'customers', name: 'customers', component: PendingPage, meta: { titleKey: 'nav.customers', section: 'customers' } },
         { path: 'projects', name: 'projects', component: PendingPage, meta: { titleKey: 'nav.projects', section: 'projects' } },
         { path: 'users', name: 'users', component: PendingPage, meta: { titleKey: 'nav.users', section: 'users' } },

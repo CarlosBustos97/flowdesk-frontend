@@ -26,7 +26,7 @@ La interfaz cambia después de una respuesta correcta. Un `400`, `404`, `409` o 
 
 - [x] **Fase 1.** Base visual, i18n, cliente HTTP y layout. Compila, 10 pruebas pasan y el login se ve en escritorio y en 375 px. El backend no estaba en marcha, así que el inicio de sesión real queda pendiente.
 - [x] **Fase 2.** Autenticación, rutas protegidas y sonda de secciones. La clasificación de 401, 403 y error de red está probada. El login contra el servidor sigue pendiente porque la API no respondía.
-- [ ] **Fase 3.** Inicio, tickets, comentarios, adjuntos y SLA de lectura.
+- [x] **Fase 3.** Inicio, tickets, comentarios, adjuntos y SLA de lectura. Compila y la transición de estados está probada. El recorrido con la API real queda pendiente.
 - [ ] **Fase 4.** Clientes, proyectos, usuarios, categorías, políticas y calendarios SLA.
 - [ ] **Fase 5.** Notificaciones, workflows, auditoría, informes, API keys y perfil.
 - [ ] **Fase 6.** Responsive, accesibilidad, README y cierre honesto de lo probado.
