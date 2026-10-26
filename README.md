@@ -1,6 +1,6 @@
 # FlowDesk
 
-Escritorio de tickets en Vue 3. El backend está en la carpeta hermana `flowdesk-backend`. Este repositorio no lo modifica.
+Frontend del portafolio personal de Carlos Bustos ([carlosbustos97.github.io](https://carlosbustos97.github.io/)). Escritorio de tickets en Vue 3 para la API [flowdesk-backend](https://github.com/CarlosBustos97/flowdesk-backend). Este repositorio no modifica el backend.
 
 El plan operativo está en [plans/PLAN.md](plans/PLAN.md). Cada fase tiene un reporte en [implementations](implementations).
 
@@ -54,4 +54,4 @@ Los usuarios de prueba están en el seed del backend (`prisma/seed.ts`), organiz
 
 `npm test` cubre el cliente HTTP, la paridad de claves de idioma, la clasificación de la sonda, las transiciones de ticket y de proyecto, y que los alcances de API key no se repiten. `npm run build` pasa con `vue-tsc`.
 
-En el navegador se revisó el login en escritorio y a 375 px de ancho: el cambio de idioma persiste. No se pudo iniciar sesión ni recorrer tickets, administración ni el resto de módulos, porque `http://localhost:3000/health` no respondió durante estas fases.
+Con la API en marcha se recorrió el escritorio: login, tickets (alta, asignación, comentario público e interno, adjunto y cambio de estado), clientes, proyectos, usuarios, categorías, SLA, workflows, informe, auditoría, avisos, API keys y perfil. Un 403 deja la sesión abierta. El rol de agente oculta las secciones que no puede leer. El listado de tickets no desborda a 1440, 768 ni 375 px; por debajo de 720 px la tabla pasa a bloques. El detalle del recorrido está en [implementations/fase-7-recorrido.md](implementations/fase-7-recorrido.md).

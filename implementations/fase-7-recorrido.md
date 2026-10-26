@@ -62,6 +62,16 @@ Con el agente:
 - La ficha «Recorrido de la mesa» muestra responsable, comentario y adjunto.
 - El alta de ticket muestra el permiso denegado: ese rol no puede listar clientes ni políticas SLA, así que los selectores quedan vacíos.
 
-## Qué queda sin comprobar
+## Ejecución del workflow
 
-No se disparó el workflow creando un ticket de prioridad alta. No se marcó un comentario como interno. El adjunto se subió construyendo el archivo en la página, sin el diálogo nativo del sistema. El navegador de la prueba estaba en torno a 384 px; las anchuras 768 y 1440 de una pantalla ya autenticada no se volvieron a medir en esta fase. Un fallo de red durante la sonda no se reprodujo en el navegador: la clasificación de 403, 401 y error sigue cubierta por la prueba de `src/app/access.test.ts`.
+«Flujo recorrido» pedía dejar el ticket en `OPEN` al crearlo. Un alta ya nace en `OPEN`, y esa transición no es válida. La acción quedó en `IN_PROGRESS`, que sí parte de abierto.
+
+Un ticket de prioridad media, «Control media sin regla», sigue en `OPEN` y no generó ejecución. El ticket de prioridad alta «Alta que debe entrar en curso» quedó en `IN_PROGRESS` y la ficha de la regla muestra una ejecución completada, sin error. La respuesta del alta sigue trayendo el estado anterior a la regla; la ficha lee el ticket ya actualizado.
+
+## Cierre del barrido
+
+En el ticket de prioridad alta se publicó «Nota interna del barrido.» con la casilla marcada. La API guardó `isInternal: true` y la ficha muestra la marca «Nota interna».
+
+El listado de tickets, ya con sesión, no desborda a 1440, 768 ni 375 px. A 1440 y 768 la tabla conserva la cabecera. A 375 la cabecera se oculta y cada celda pasa a bloque.
+
+El diálogo nativo de archivos no se abrió: el adjunto de la fase se construyó en la página y la ficha lo lista a 14 B. Un corte de red durante la sonda no se reprodujo en el navegador. La clasificación de 403, 401 y error sigue en `src/app/access.test.ts`.
