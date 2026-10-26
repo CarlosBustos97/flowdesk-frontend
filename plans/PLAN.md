@@ -25,7 +25,7 @@ La interfaz cambia después de una respuesta correcta. Un `400`, `404`, `409` o 
 ## Fases
 
 - [x] **Fase 1.** Base visual, i18n, cliente HTTP y layout. Compila, 10 pruebas pasan y el login se ve en escritorio y en 375 px. El backend no estaba en marcha, así que el inicio de sesión real queda pendiente.
-- [ ] **Fase 2.** Autenticación, rutas protegidas y sonda de secciones.
+- [x] **Fase 2.** Autenticación, rutas protegidas y sonda de secciones. La clasificación de 401, 403 y error de red está probada. El login contra el servidor sigue pendiente porque la API no respondía.
 - [ ] **Fase 3.** Inicio, tickets, comentarios, adjuntos y SLA de lectura.
 - [ ] **Fase 4.** Clientes, proyectos, usuarios, categorías, políticas y calendarios SLA.
 - [ ] **Fase 5.** Notificaciones, workflows, auditoría, informes, API keys y perfil.

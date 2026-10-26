@@ -87,6 +87,16 @@
     "generic": "The operation could not be completed.",
     "validation": "Check the form."
   },
+  "access": {
+    "checking": "Checking which sections you can open…",
+    "failed": "Permissions could not be checked. Your session is still open.",
+    "retry": "Check again"
+  },
+  "forbidden": {
+    "title": "This section is not on your desk",
+    "description": "Your account does not have permission to view it. If you think it should, ask the person who administers the organization.",
+    "back": "Back to home"
+  },
   "notFound": {
     "title": "This page is not in the archive",
     "description": "The address does not match any FlowDesk section.",

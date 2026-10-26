@@ -87,6 +87,16 @@
     "generic": "No s'ha pogut completar l'operació.",
     "validation": "Revisa les dades del formulari."
   },
+  "access": {
+    "checking": "S'està comprovant a quines seccions pots entrar…",
+    "failed": "No s'han pogut comprovar els permisos. La sessió continua oberta.",
+    "retry": "Torna a comprovar"
+  },
+  "forbidden": {
+    "title": "Aquesta secció no és a la teva taula",
+    "description": "El teu compte no té permís per veure-la. Si creus que hauria de tenir-lo, parla amb qui administra l'organització.",
+    "back": "Torna a l'inici"
+  },
   "notFound": {
     "title": "Aquesta pàgina no és a l'arxiu",
     "description": "L'adreça no correspon a cap secció de FlowDesk.",

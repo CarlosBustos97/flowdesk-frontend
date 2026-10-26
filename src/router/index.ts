@@ -1,12 +1,16 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { i18n } from '@/i18n'
 import { useSessionStore } from '@/stores/session'
+import { useAccessStore } from '@/stores/access'
+import { probeTargets, type AccessSection } from '@/app/access'
+import { ApiError } from '@/api/http'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import AppShell from '@/layouts/AppShell.vue'
 import LoginPage from '@/features/auth/LoginPage.vue'
 import HomePage from '@/features/home/HomePage.vue'
 import PendingPage from '@/features/pending/PendingPage.vue'
 import NotFoundPage from '@/features/not-found/NotFoundPage.vue'
+import ForbiddenPage from '@/features/auth/ForbiddenPage.vue'
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -29,16 +33,17 @@ export const router = createRouter({
       meta: { requiresAuth: true },
       children: [
         { path: '', name: 'home', component: HomePage, meta: { titleKey: 'home.title' } },
-        { path: 'tickets', name: 'tickets', component: PendingPage, meta: { titleKey: 'nav.tickets' } },
-        { path: 'customers', name: 'customers', component: PendingPage, meta: { titleKey: 'nav.customers' } },
-        { path: 'projects', name: 'projects', component: PendingPage, meta: { titleKey: 'nav.projects' } },
-        { path: 'users', name: 'users', component: PendingPage, meta: { titleKey: 'nav.users' } },
-        { path: 'categories', name: 'categories', component: PendingPage, meta: { titleKey: 'nav.categories' } },
-        { path: 'sla', name: 'sla', component: PendingPage, meta: { titleKey: 'nav.sla' } },
-        { path: 'workflows', name: 'workflows', component: PendingPage, meta: { titleKey: 'nav.workflows' } },
-        { path: 'reports', name: 'reports', component: PendingPage, meta: { titleKey: 'nav.reports' } },
-        { path: 'audit', name: 'audit', component: PendingPage, meta: { titleKey: 'nav.audit' } },
-        { path: 'api-keys', name: 'apiKeys', component: PendingPage, meta: { titleKey: 'nav.apiKeys' } },
+        { path: 'tickets', name: 'tickets', component: PendingPage, meta: { titleKey: 'nav.tickets', section: 'tickets' } },
+        { path: 'customers', name: 'customers', component: PendingPage, meta: { titleKey: 'nav.customers', section: 'customers' } },
+        { path: 'projects', name: 'projects', component: PendingPage, meta: { titleKey: 'nav.projects', section: 'projects' } },
+        { path: 'users', name: 'users', component: PendingPage, meta: { titleKey: 'nav.users', section: 'users' } },
+        { path: 'categories', name: 'categories', component: PendingPage, meta: { titleKey: 'nav.categories', section: 'categories' } },
+        { path: 'sla', name: 'sla', component: PendingPage, meta: { titleKey: 'nav.sla', section: 'sla' } },
+        { path: 'workflows', name: 'workflows', component: PendingPage, meta: { titleKey: 'nav.workflows', section: 'workflows' } },
+        { path: 'reports', name: 'reports', component: PendingPage, meta: { titleKey: 'nav.reports', section: 'reports' } },
+        { path: 'audit', name: 'audit', component: PendingPage, meta: { titleKey: 'nav.audit', section: 'audit' } },
+        { path: 'api-keys', name: 'apiKeys', component: PendingPage, meta: { titleKey: 'nav.apiKeys', section: 'apiKeys' } },
+        { path: 'forbidden', name: 'forbidden', component: ForbiddenPage, meta: { titleKey: 'forbidden.title' } },
       ],
     },
     {
@@ -50,8 +55,10 @@ export const router = createRouter({
   ],
 })
 
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
   const session = useSessionStore()
+  const access = useAccessStore()
+
   if (to.meta.requiresAuth && !session.isAuthenticated) {
     return {
       name: 'login',
@@ -61,9 +68,44 @@ router.beforeEach((to) => {
       },
     }
   }
+
   if (to.name === 'login' && session.isAuthenticated) return { name: 'home' }
+
+  if (to.meta.requiresAuth && session.isAuthenticated && !session.user) {
+    try {
+      await session.restore()
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        return { name: 'login', query: { reason: 'expired', redirect: to.fullPath } }
+      }
+    }
+  }
+
+  if (to.meta.requiresAuth && session.isAuthenticated && !access.ready) {
+    await access.load()
+  }
+
+  if (to.meta.requiresAuth && !session.isAuthenticated) {
+    return { name: 'login', query: { reason: 'expired', redirect: to.fullPath } }
+  }
+
+  if (to.meta.requiresAuth && isBlocked(to.meta.section, access)) {
+    return { name: 'forbidden' }
+  }
+
   return true
 })
+
+function isBlocked(
+  section: unknown,
+  access: ReturnType<typeof useAccessStore>,
+) {
+  if (section === 'sla') return access.ready && !access.canSeeSla()
+  if (typeof section === 'string' && section in probeTargets) {
+    return access.isForbidden(section as AccessSection)
+  }
+  return false
+}
 
 router.afterEach((to) => {
   const titleKey = to.meta.titleKey

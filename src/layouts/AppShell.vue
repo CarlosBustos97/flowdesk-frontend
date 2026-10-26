@@ -23,9 +23,11 @@ import ErrorState from '@/components/ui/ErrorState.vue'
 import { navEntries, navGroupOrder, type AppRouteName } from '@/app/navigation'
 import { presentError } from '@/api/present-error'
 import { useSessionStore } from '@/stores/session'
+import { useAccessStore } from '@/stores/access'
 import { useI18n } from 'vue-i18n'
 
 const session = useSessionStore()
+const access = useAccessStore()
 const router = useRouter()
 const { t } = useI18n()
 
@@ -52,12 +54,35 @@ const icons: Record<AppRouteName, Component> = {
   notFound: House,
 }
 
+const sectionOf: Partial<Record<AppRouteName, string>> = {
+  tickets: 'tickets',
+  customers: 'customers',
+  projects: 'projects',
+  users: 'users',
+  categories: 'categories',
+  sla: 'sla',
+  workflows: 'workflows',
+  reports: 'reports',
+  audit: 'audit',
+  apiKeys: 'apiKeys',
+}
+
 const groups = computed(() =>
-  navGroupOrder.map((group) => ({
-    group,
-    items: navEntries.filter((entry) => entry.group === group),
-  })),
+  navGroupOrder
+    .map((group) => ({
+      group,
+      items: navEntries.filter((entry) => entry.group === group && canSee(entry.name)),
+    }))
+    .filter((group) => group.items.length > 0),
 )
+
+function canSee(name: AppRouteName) {
+  if (!access.ready) return name === 'home'
+  const section = sectionOf[name]
+  if (!section) return true
+  if (section === 'sla') return access.canSeeSla()
+  return access.sections[section as keyof typeof access.sections] !== 'forbidden'
+}
 
 async function boot() {
   bootError.value = ''
@@ -132,7 +157,7 @@ async function confirmAndLogout() {
           <Menu v-if="!menuOpen" :size="18" aria-hidden="true" />
           <X v-else :size="18" aria-hidden="true" />
         </AppButton>
-        <form class="search" role="search" @submit.prevent="submitSearch">
+        <form v-if="canSee('tickets')" class="search" role="search" @submit.prevent="submitSearch">
           <label class="sr-only" for="desk-search">{{ t('common.searchLabel') }}</label>
           <input id="desk-search" v-model="search" type="search" :placeholder="t('common.search')" />
         </form>
@@ -148,6 +173,11 @@ async function confirmAndLogout() {
         </div>
       </header>
       <main id="contenido">
+        <p v-if="access.loading" class="page muted">{{ t('access.checking') }}</p>
+        <div v-if="access.hasProbeError" class="probe-banner">
+          <p>{{ t('access.failed') }}</p>
+          <AppButton variant="quiet" @click="access.load()">{{ t('access.retry') }}</AppButton>
+        </div>
         <p v-if="!booted" class="page muted">{{ t('common.loading') }}</p>
         <div v-else-if="bootError" class="page">
           <ErrorState :title="bootError" @retry="boot" />
@@ -268,6 +298,18 @@ async function confirmAndLogout() {
   min-width: 14rem;
   display: grid;
   gap: 0.35rem;
+}
+
+.probe-banner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin: 1rem 1.25rem 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ivory);
 }
 
 .menu-button {

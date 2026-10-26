@@ -87,6 +87,16 @@
     "generic": "No se pudo completar la operación.",
     "validation": "Revisa los datos del formulario."
   },
+  "access": {
+    "checking": "Comprobando a qué secciones puedes entrar…",
+    "failed": "No se pudieron comprobar los permisos. La sesión sigue abierta.",
+    "retry": "Reintentar la comprobación"
+  },
+  "forbidden": {
+    "title": "Esta sección no está en tu mesa",
+    "description": "Tu cuenta no tiene permiso para verla. Si crees que debería, habla con quien administra la organización.",
+    "back": "Volver al inicio"
+  },
   "notFound": {
     "title": "Esta página no está en el archivo",
     "description": "La dirección no corresponde a ninguna sección de FlowDesk.",
