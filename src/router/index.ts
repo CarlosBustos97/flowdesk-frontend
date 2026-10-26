@@ -14,6 +14,15 @@ import TicketFormPage from '@/features/tickets/TicketFormPage.vue'
 import TicketDetailPage from '@/features/tickets/TicketDetailPage.vue'
 import NotFoundPage from '@/features/not-found/NotFoundPage.vue'
 import ForbiddenPage from '@/features/auth/ForbiddenPage.vue'
+import CustomerListPage from '@/features/customers/CustomerListPage.vue'
+import CustomerDetailPage from '@/features/customers/CustomerDetailPage.vue'
+import ProjectListPage from '@/features/projects/ProjectListPage.vue'
+import ProjectDetailPage from '@/features/projects/ProjectDetailPage.vue'
+import UserListPage from '@/features/users/UserListPage.vue'
+import UserDetailPage from '@/features/users/UserDetailPage.vue'
+import CategoryListPage from '@/features/categories/CategoryListPage.vue'
+import SlaListPage from '@/features/sla/SlaListPage.vue'
+import CalendarPage from '@/features/sla/CalendarPage.vue'
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -39,11 +48,15 @@ export const router = createRouter({
         { path: 'tickets', name: 'tickets', component: TicketListPage, meta: { titleKey: 'nav.tickets', section: 'tickets' } },
         { path: 'tickets/new', name: 'ticket-create', component: TicketFormPage, meta: { titleKey: 'home.newTicket', section: 'tickets' } },
         { path: 'tickets/:id', name: 'ticket-detail', component: TicketDetailPage, meta: { titleKey: 'nav.tickets', section: 'tickets' } },
-        { path: 'customers', name: 'customers', component: PendingPage, meta: { titleKey: 'nav.customers', section: 'customers' } },
-        { path: 'projects', name: 'projects', component: PendingPage, meta: { titleKey: 'nav.projects', section: 'projects' } },
-        { path: 'users', name: 'users', component: PendingPage, meta: { titleKey: 'nav.users', section: 'users' } },
-        { path: 'categories', name: 'categories', component: PendingPage, meta: { titleKey: 'nav.categories', section: 'categories' } },
-        { path: 'sla', name: 'sla', component: PendingPage, meta: { titleKey: 'nav.sla', section: 'sla' } },
+        { path: 'customers', name: 'customers', component: CustomerListPage, meta: { titleKey: 'nav.customers', section: 'customers' } },
+        { path: 'customers/:id', name: 'customer-detail', component: CustomerDetailPage, meta: { titleKey: 'nav.customers', section: 'customers' } },
+        { path: 'projects', name: 'projects', component: ProjectListPage, meta: { titleKey: 'nav.projects', section: 'projects' } },
+        { path: 'projects/:id', name: 'project-detail', component: ProjectDetailPage, meta: { titleKey: 'nav.projects', section: 'projects' } },
+        { path: 'users', name: 'users', component: UserListPage, meta: { titleKey: 'nav.users', section: 'users' } },
+        { path: 'users/:id', name: 'user-detail', component: UserDetailPage, meta: { titleKey: 'nav.users', section: 'users' } },
+        { path: 'categories', name: 'categories', component: CategoryListPage, meta: { titleKey: 'nav.categories', section: 'categories' } },
+        { path: 'sla', name: 'sla', component: SlaListPage, meta: { titleKey: 'nav.sla', section: 'sla' } },
+        { path: 'sla/calendars/:id', name: 'calendar-detail', component: CalendarPage, meta: { titleKey: 'nav.sla', section: 'sla' } },
         { path: 'workflows', name: 'workflows', component: PendingPage, meta: { titleKey: 'nav.workflows', section: 'workflows' } },
         { path: 'reports', name: 'reports', component: PendingPage, meta: { titleKey: 'nav.reports', section: 'reports' } },
         { path: 'audit', name: 'audit', component: PendingPage, meta: { titleKey: 'nav.audit', section: 'audit' } },
