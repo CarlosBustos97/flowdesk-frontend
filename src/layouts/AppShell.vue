@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, type Component } from 'vue'
+import { computed, onMounted, onUnmounted, ref, type Component } from 'vue'
 import { RouterLink, RouterView, useRouter } from 'vue-router'
 import {
+  Bell,
   Building2,
   ChartColumn,
   FolderKanban,
@@ -24,10 +25,12 @@ import { navEntries, navGroupOrder, type AppRouteName } from '@/app/navigation'
 import { presentError } from '@/api/present-error'
 import { useSessionStore } from '@/stores/session'
 import { useAccessStore } from '@/stores/access'
+import { useInboxStore } from '@/stores/inbox'
 import { useI18n } from 'vue-i18n'
 
 const session = useSessionStore()
 const access = useAccessStore()
+const inbox = useInboxStore()
 const router = useRouter()
 const { t } = useI18n()
 
@@ -51,6 +54,8 @@ const icons: Record<AppRouteName, Component> = {
   reports: ChartColumn,
   audit: ScrollText,
   apiKeys: KeyRound,
+  notifications: Bell,
+  profile: House,
   notFound: House,
 }
 
@@ -65,6 +70,7 @@ const sectionOf: Partial<Record<AppRouteName, string>> = {
   reports: 'reports',
   audit: 'audit',
   apiKeys: 'apiKeys',
+  notifications: 'notifications',
 }
 
 const groups = computed(() =>
@@ -98,8 +104,25 @@ async function boot() {
   }
 }
 
+async function pollInbox() {
+  if (access.sections.notifications !== 'allowed') return
+  try {
+    await inbox.refresh()
+  } catch {
+    inbox.count = null
+  }
+}
+
+let inboxTimer: number | undefined
+
 onMounted(() => {
   void boot()
+  void pollInbox()
+  inboxTimer = window.setInterval(() => void pollInbox(), 60_000)
+})
+
+onUnmounted(() => {
+  if (inboxTimer) window.clearInterval(inboxTimer)
 })
 
 function closeMenu() {
@@ -161,6 +184,13 @@ async function confirmAndLogout() {
           <label class="sr-only" for="desk-search">{{ t('common.searchLabel') }}</label>
           <input id="desk-search" v-model="search" type="search" :placeholder="t('common.search')" />
         </form>
+        <RouterLink
+          v-if="access.sections.notifications === 'allowed' && inbox.count !== null"
+          class="inbox"
+          :to="{ name: 'notifications' }"
+        >
+          {{ t('desk.unreadCount', { count: inbox.count }) }}
+        </RouterLink>
         <LanguageSwitch class="top-lang" />
         <div class="account">
           <AppButton :aria-expanded="accountOpen" aria-haspopup="true" @click="accountOpen = !accountOpen">
@@ -168,6 +198,7 @@ async function confirmAndLogout() {
           </AppButton>
           <div v-if="accountOpen" class="account-menu">
             <p class="muted">{{ session.user?.email }}</p>
+            <RouterLink :to="{ name: 'profile' }" @click="accountOpen = false">{{ t('auth.profile') }}</RouterLink>
             <AppButton variant="text" @click="confirmLogout = true">{{ t('auth.logout') }}</AppButton>
           </div>
         </div>

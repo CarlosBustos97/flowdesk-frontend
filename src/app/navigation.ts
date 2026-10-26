@@ -11,6 +11,8 @@ export type AppRouteName =
   | 'reports'
   | 'audit'
   | 'apiKeys'
+  | 'notifications'
+  | 'profile'
   | 'notFound'
 
 export type NavGroupId = 'work' | 'organization' | 'service' | 'analysis' | 'access'
@@ -23,6 +25,7 @@ export type NavEntry = {
 export const navEntries: NavEntry[] = [
   { name: 'home', group: 'work' },
   { name: 'tickets', group: 'work' },
+  { name: 'notifications', group: 'work' },
   { name: 'customers', group: 'organization' },
   { name: 'projects', group: 'organization' },
   { name: 'users', group: 'organization' },

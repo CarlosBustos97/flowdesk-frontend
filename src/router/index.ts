@@ -8,7 +8,6 @@ import AuthLayout from '@/layouts/AuthLayout.vue'
 import AppShell from '@/layouts/AppShell.vue'
 import LoginPage from '@/features/auth/LoginPage.vue'
 import HomePage from '@/features/home/HomePage.vue'
-import PendingPage from '@/features/pending/PendingPage.vue'
 import TicketListPage from '@/features/tickets/TicketListPage.vue'
 import TicketFormPage from '@/features/tickets/TicketFormPage.vue'
 import TicketDetailPage from '@/features/tickets/TicketDetailPage.vue'
@@ -23,6 +22,13 @@ import UserDetailPage from '@/features/users/UserDetailPage.vue'
 import CategoryListPage from '@/features/categories/CategoryListPage.vue'
 import SlaListPage from '@/features/sla/SlaListPage.vue'
 import CalendarPage from '@/features/sla/CalendarPage.vue'
+import NotificationListPage from '@/features/notifications/NotificationListPage.vue'
+import WorkflowListPage from '@/features/workflows/WorkflowListPage.vue'
+import WorkflowDetailPage from '@/features/workflows/WorkflowDetailPage.vue'
+import AuditPage from '@/features/audit/AuditPage.vue'
+import ReportPage from '@/features/reports/ReportPage.vue'
+import ApiKeyPage from '@/features/keys/ApiKeyPage.vue'
+import ProfilePage from '@/features/profile/ProfilePage.vue'
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -57,10 +63,13 @@ export const router = createRouter({
         { path: 'categories', name: 'categories', component: CategoryListPage, meta: { titleKey: 'nav.categories', section: 'categories' } },
         { path: 'sla', name: 'sla', component: SlaListPage, meta: { titleKey: 'nav.sla', section: 'sla' } },
         { path: 'sla/calendars/:id', name: 'calendar-detail', component: CalendarPage, meta: { titleKey: 'nav.sla', section: 'sla' } },
-        { path: 'workflows', name: 'workflows', component: PendingPage, meta: { titleKey: 'nav.workflows', section: 'workflows' } },
-        { path: 'reports', name: 'reports', component: PendingPage, meta: { titleKey: 'nav.reports', section: 'reports' } },
-        { path: 'audit', name: 'audit', component: PendingPage, meta: { titleKey: 'nav.audit', section: 'audit' } },
-        { path: 'api-keys', name: 'apiKeys', component: PendingPage, meta: { titleKey: 'nav.apiKeys', section: 'apiKeys' } },
+        { path: 'notifications', name: 'notifications', component: NotificationListPage, meta: { titleKey: 'nav.notifications', section: 'notifications' } },
+        { path: 'workflows', name: 'workflows', component: WorkflowListPage, meta: { titleKey: 'nav.workflows', section: 'workflows' } },
+        { path: 'workflows/:id', name: 'workflow-detail', component: WorkflowDetailPage, meta: { titleKey: 'nav.workflows', section: 'workflows' } },
+        { path: 'reports', name: 'reports', component: ReportPage, meta: { titleKey: 'nav.reports', section: 'reports' } },
+        { path: 'audit', name: 'audit', component: AuditPage, meta: { titleKey: 'nav.audit', section: 'audit' } },
+        { path: 'api-keys', name: 'apiKeys', component: ApiKeyPage, meta: { titleKey: 'nav.apiKeys', section: 'apiKeys' } },
+        { path: 'profile', name: 'profile', component: ProfilePage, meta: { titleKey: 'auth.profile' } },
         { path: 'forbidden', name: 'forbidden', component: ForbiddenPage, meta: { titleKey: 'forbidden.title' } },
       ],
     },

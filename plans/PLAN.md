@@ -28,7 +28,7 @@ La interfaz cambia después de una respuesta correcta. Un `400`, `404`, `409` o 
 - [x] **Fase 2.** Autenticación, rutas protegidas y sonda de secciones. La clasificación de 401, 403 y error de red está probada. El login contra el servidor sigue pendiente porque la API no respondía.
 - [x] **Fase 3.** Inicio, tickets, comentarios, adjuntos y SLA de lectura. Compila y la transición de estados está probada. El recorrido con la API real queda pendiente.
 - [x] **Fase 4.** Clientes, proyectos, usuarios, categorías, políticas y calendarios SLA. Compila y las transiciones de proyecto están probadas. El recorrido con la API real queda pendiente.
-- [ ] **Fase 5.** Notificaciones, workflows, auditoría, informes, API keys y perfil.
+- [x] **Fase 5.** Notificaciones, workflows, auditoría, informes, API keys y perfil. Compila. El secreto de una API key no se guarda. El recorrido con la API real queda pendiente.
 - [ ] **Fase 6.** Responsive, accesibilidad, README y cierre honesto de lo probado.
 
 ## Fuera de alcance

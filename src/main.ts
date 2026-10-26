@@ -6,6 +6,7 @@ import { i18n, syncDocumentLang } from '@/i18n'
 import { router } from '@/router'
 import { useSessionStore } from '@/stores/session'
 import { useAccessStore } from '@/stores/access'
+import { useInboxStore } from '@/stores/inbox'
 import { useToastStore } from '@/stores/toasts'
 import '@fontsource/dm-sans/latin-400.css'
 import '@fontsource/dm-sans/latin-ext-400.css'
@@ -25,6 +26,7 @@ app.use(i18n)
 
 const session = useSessionStore()
 useAccessStore()
+useInboxStore()
 useToastStore()
 
 setUnauthorizedHandler(() => {
