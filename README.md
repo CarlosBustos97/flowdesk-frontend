@@ -1,57 +1,99 @@
-# FlowDesk
+# FlowDesk Frontend
 
-Frontend del portafolio personal de Carlos Bustos ([carlosbustos97.github.io](https://carlosbustos97.github.io/)). Escritorio de tickets en Vue 3 para la API [flowdesk-backend](https://github.com/CarlosBustos97/flowdesk-backend). Este repositorio no modifica el backend.
+Interfaz web para la gestión de solicitudes de soporte de FlowDesk. Permite a los usuarios autenticados consultar y gestionar tickets y acceder a las secciones disponibles según sus permisos.
 
-El plan operativo está en [plans/PLAN.md](plans/PLAN.md). Cada fase tiene un reporte en [implementations](implementations).
+Forma parte del portafolio de [Carlos Bustos](https://carlosbustos97.github.io/) y consume la API de [FlowDesk Backend](https://github.com/CarlosBustos97/flowdesk-backend).
 
-## Qué hace
+## Características
 
-Cubre las rutas reales de la API: sesión, tickets, comentarios, adjuntos, clientes, proyectos, usuarios, categorías, SLA, avisos, workflows, auditoría, el informe de tickets, API keys y el perfil de `/auth/me`.
+- Inicio de sesión y rutas protegidas.
+- Panel de inicio y listado de tickets.
+- Consulta y gestión de comentarios y adjuntos.
+- Administración de clientes, proyectos y usuarios.
+- Gestión de categorías y configuración SLA.
+- Consulta de notificaciones, workflows, auditoría e informes.
+- Administración de API keys y perfil.
+- Control de visibilidad de secciones según permisos de la API.
+- Interfaz en español, inglés y catalán.
+- Diseño adaptable a escritorio, tablet y móvil.
 
-No hay registro público, recuperación de contraseña, tareas, catálogo de roles ni descarga de adjuntos. Esas rutas no existen. El estado SLA de un ticket (`WITHIN_SLA`, `AT_RISK`, `BREACHED`) no se pide con `GET /tickets/:id/sla`, porque esa llamada escribe datos y no devuelve esas etiquetas. Esas cifras salen de `GET /reports/tickets-summary`.
+## Stack tecnológico
 
-## Arranque
+- Vue 3
+- TypeScript
+- Vite
+- Pinia
+- Vue Router
+- Vue I18n
 
-Hace falta Node 21 o superior, y el backend en marcha (Postgres, Redis y `npm run dev` en `flowdesk-backend`).
+## Organización del proyecto
 
-```text
+La aplicación separa la presentación, las vistas, los componentes reutilizables, los stores y la comunicación HTTP. El detalle del proceso de desarrollo está documentado en:
+
+- [Plan de implementación](plans/PLAN.md)
+- [Reportes por fase](implementations/)
+
+## Requisitos
+
+- Node.js 21 o superior, de acuerdo con el entorno utilizado durante la validación.
+- npm.
+- FlowDesk Backend en ejecución para probar la integración completa.
+
+## Instalación y ejecución
+
+1. Instala las dependencias:
+
+```bash
 npm install
+```
+
+2. Configura las variables locales si necesitas cambiar el destino de la API. Consulta [`.env.example`](.env.example).
+
+3. Inicia el servidor de desarrollo:
+
+```bash
 npm run dev
 ```
 
-La interfaz abre en `http://localhost:5173`.
+Vite inicia la aplicación en `http://localhost:5173`.
 
-Otros comandos:
+## Comandos disponibles
 
-```text
+```bash
 npm test
 npm run build
 npm run preview
 ```
 
-## API en desarrollo y en producción
+- `npm test`: ejecuta las pruebas del frontend.
+- `npm run build`: valida los tipos y genera la compilación de producción.
+- `npm run preview`: sirve localmente la compilación generada.
 
-Copia `.env.example` si quieres un archivo local. Los dos valores son:
+## Integración con la API
 
-- `VITE_API_BASE_URL`: vacío en desarrollo. El navegador llama al mismo origen y Vite reenvía `/auth`, `/tickets`, `/users` y el resto de rutas de la API. Si la petición pide HTML, Vite sirve la aplicación: si no, recargar `/tickets` iría al backend y devolvería un error.
-- `VITE_DEV_PROXY_TARGET`: destino de ese reenvío. Por defecto `http://localhost:3000`.
+En desarrollo, Vite reenvía las rutas de la API al backend, cuyo destino predeterminado es `http://localhost:3000`. Esta configuración de proxy solo existe en el servidor de desarrollo.
 
-El proxy existe solo con `npm run dev`. `npm run build` no lo incluye.
+Para publicar frontend y backend en orígenes distintos hace falta configurar un proxy inverso o habilitar CORS correctamente en el backend. La variable `CORS_ORIGIN` del backend no activa CORS por sí sola.
 
-Si el frontend se publica en otro origen, el navegador no podrá llamar al puerto 3000: el backend tiene `CORS_ORIGIN` en el entorno, pero no registra el plugin de CORS. Hace falta un proxy inverso en producción, o registrar CORS en el backend. Este cliente no cambia esa decisión.
+La sesión se conserva en `sessionStorage`. No almacenes secretos en variables de entorno con prefijo `VITE_`, porque se incorporan al código del navegador.
 
-No pongas secretos en variables `VITE_`. El token de sesión vive en `sessionStorage` y lo añade el cliente HTTP. Una API key se muestra una vez al crearla y no se guarda en el navegador.
+## Pruebas y estado de validación
 
-## Sesión e idiomas
+El proyecto incluye pruebas para el cliente HTTP, internacionalización, control de acceso y transiciones de interfaz. También se documentó un recorrido funcional con la API en ejecución.
 
-El idioma de la interfaz es español, inglés o catalán. Si no hay preferencia, se usa el idioma del navegador y, si no está entre los tres, español. La preferencia se guarda en `localStorage` con la clave `flowdesk.locale`. Las fechas y los números usan `Intl`. El texto que escribe el usuario, y los mensajes de negocio del servidor, no se traducen.
+Consulta [el reporte de la fase 7](implementations/fase-7-recorrido.md) para conocer el alcance de ese recorrido y sus limitaciones. Los resultados deben volver a ejecutarse en el entorno local antes de cada publicación.
 
-La organización de los formularios sale de `GET /auth/me`. No hay un selector para entrar en otra. Al cerrar sesión se vacían los stores.
+## Alcance conocido
 
-Los usuarios de prueba están en el seed del backend (`prisma/seed.ts`), organización `acme-corporation`. No copies esas contraseñas a este repositorio.
+La interfaz refleja las capacidades expuestas actualmente por la API. No incluye registro público, recuperación de contraseña, gestión de tareas, catálogo de roles ni descarga de adjuntos. Algunas operaciones dependen de los permisos del usuario autenticado.
 
-## Qué está comprobado
+## Repositorios relacionados
 
-`npm test` cubre el cliente HTTP, la paridad de claves de idioma, la clasificación de la sonda, las transiciones de ticket y de proyecto, y que los alcances de API key no se repiten. `npm run build` pasa con `vue-tsc`.
+- [FlowDesk Backend](https://github.com/CarlosBustos97/flowdesk-backend)
+- [Portafolio](https://carlosbustos97.github.io/)
 
-Con la API en marcha se recorrió el escritorio: login, tickets (alta, asignación, comentario público e interno, adjunto y cambio de estado), clientes, proyectos, usuarios, categorías, SLA, workflows, informe, auditoría, avisos, API keys y perfil. Un 403 deja la sesión abierta. El rol de agente oculta las secciones que no puede leer. El listado de tickets no desborda a 1440, 768 ni 375 px; por debajo de 720 px la tabla pasa a bloques. El detalle del recorrido está en [implementations/fase-7-recorrido.md](implementations/fase-7-recorrido.md).
+## Autor
+
+**Carlos Bustos** — Backend Developer
+
+[GitHub](https://github.com/CarlosBustos97) · [Portafolio](https://carlosbustos97.github.io/)
